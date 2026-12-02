@@ -1,16 +1,15 @@
 ---
-title: "Near-Optimal Planar Diameter [AI Result]"
+title: "Hardness of Planar Diameter"
 
 category: results
 published: true
 # status: soon
 date: 2026-11-15
 ---
-
-## The Algorithm
+This article introduces a lower bound proving that the diameter of a planar graph cannot be computed in $O(D^{2-\epsilon})$ time for any $\epsilon>0$.
 
 ## The Lower Bound
-For the lower bound, we will construct a planar graph with $n$ nodes and diameter $\sqrt{n}$ for which diameter computation solves an $\Theta(n)$-bit distributed set disjointness problem across a small cut. This means that there is no constant-probability diameter algorithm for planar graphs with $O(D^{2-\epsilon})$ round complexity, for any constant $\epsilon>0$.
+We will construct a planar graph with $n$ nodes and diameter $\sqrt{n}$ for which diameter computation solves an $\Theta(n)$-bit distributed set disjointness problem across a small cut. This means that there is no constant-probability diameter algorithm for planar graphs with $O(D^{2-\epsilon})$ round complexity, for any constant $\epsilon>0$.
 
 **The Base Graph:** Let $k$ be an arbitrary integer. We start by constructing two $k\times k$ grids of nodes, where each node is connected by an edge to the adjacent nodes. $A=\{a_{i,j}:i,j\in [k]\}$ is the set of nodes in one grid, and $B=\{b_{i,j}\}$ is the set of nodes in the other. Add the following additional edges: $(a_{0,0},b_{k,k}),(a_{0,k},b_{k,0}),(a_{k,0},b_{0,k}),(a_{k,k},b_{0,0})$.
 
@@ -25,4 +24,4 @@ For the lower bound, we will construct a planar graph with $n$ nodes and diamete
 - Together with the other recent results for planar graphs ([[LTY '26]](https://arxiv.org/abs/2606.31192v2), [[ADW '26]](https://arxiv.org/abs/2608.09500) , and [[Senge '26]](https://arxiv.org/abs/2611.02256)), this seems to complete the complexity landscape for planar graphs - every problem has complexity $\hat \Theta(D)$ except for diameter computation, which has complexity $\tilde \Theta(D^2)$. Are there other complexity classes for planar graphs?
 
 ## AI Use
-Both the upper and lower bound discussed in this article were discovered by [ChatGPT-6 Astra](https://chatgpt.com/share/6af9bf8a-b488-83ea-b1bb-859944c6c6b5). I wrote the article based on my own understanding of the result.
+Both the upper and lower bound discussed in this article were discovered by [ChatGPT-6 Astra](https://chatgpt.com/share/6af9bf8a-b488-83ea-b1bb-859944c6c6b5). The write-up is my own interpretation.

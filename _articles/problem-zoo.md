@@ -5,7 +5,7 @@ wide: true
 date: 2026-11-11
 ---
 
-This article compares upper and lower bounds for various distributed graph problems. $n$ is node count, $m$ is edge count, $D$ is diameter, $\Delta$ is maximum degree. Assume weighted undirected graphs (and unweighted diameter) unless otherwise specified. Also assume integer weights, bounded by a polynomial in $n$.
+This article compares upper and lower bounds for various distributed graph problems. $n$ is node count, $m$ is edge count, $D$ is diameter, $\Delta$ is maximum degree. The listed problems concern weighted undirected graphs (with integer edge-weights bounded by a polynomial in $n$) unless otherwise specified.
 
 To summarize, there are only a few remaining polynomial gaps in complexity for the listed global problems (in dense graphs of low diameter):
 - CONGEST DFS tree construction
@@ -146,7 +146,7 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 <td markdown="span">$O((D+\sqrt{n})n^{o(1)}\log(\varepsilon^{-1}))$ [[FGLPSY '22]](https://arxiv.org/abs/2012.15675)</td>
 <td markdown="span">$\tilde\Omega(D+\sqrt{n})$ [[FGLPSY '22]](https://arxiv.org/abs/2012.15675)</td>
 </tr>
-<tr><th class="table-section" colspan="3" markdown="span">Global problems with unknown complexity</th></tr>
+<tr><th class="table-section" colspan="3" markdown="span">Global problems with either medium or high congestion</th></tr>
 <tr>
 <td markdown="span">Exact girth (unweighted)</td>
 <td markdown="span">$O(n)$ [[HW '12]](https://tik-db.ee.ethz.ch/file/3addb87bcaf363395932dcb5773771e6/), [[CLM '26]](https://arxiv.org/abs/2603.27601)</td>
@@ -221,9 +221,13 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 
 ## Congested clique
 
-The communication graph is complete, although the input graph may be arbitrary.
+The communication graph is complete, although the input graph may be arbitrary. 
+- $\rho$ is the exponent of matrix multiplication in the congested clique. $\rho\leq \frac{1}{9}$ due to the recent result [[OpenAI '26]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) of $\omega=9/4$ and the relation $\rho\leq 1-2/\omega$. 
+    - [[CKKLPS '15]](https://arxiv.org/abs/1503.04963v1) proves that any congested-clique implementation of a "Strassen-like" matrix multiplication algorithm requires $\Omega(n^{1-2/\omega})=\Omega(n^{1/9})$ rounds. Any implementation of a classical matrix multiplication algorithm requires $\Omega(n^{1/3})$ rounds.
+- $\beta$ is the exponent of boolean matrix multiplication in the congested clique. So far, we only know that $0\leq \beta\leq \rho$.
+- $\alpha$ is the exponent of min-plus matrix multiplication. We know $0\leq \alpha\leq 1/3$.
 
-$\rho\leq 1-2/\omega+\delta$ for any constant $\delta>0$ and matrix-multiplication exponent $\omega$. In particular, $\rho<0.157$ using [[DEKMRSZAVB '26]](https://arxiv.org/abs/2608.16884) and $\rho\leq \frac{1}{9}$ using [[OpenAI '26]](https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf).
+See [[KJ '18] page 12](https://jukkasuomela.fi/doc/clique-complexity.pdf#page=12) for more information.
 
 <div class="reference-table" role="region" aria-label="Congested clique round bounds" tabindex="0" markdown="1">
 
@@ -233,20 +237,20 @@ $\rho\leq 1-2/\omega+\delta$ for any constant $\delta>0$ and matrix-multiplicati
 | Min Cut | $\operatorname{polylog}(n)$ [[GZ '22]](https://arxiv.org/abs/2205.14967) | $\Omega(1)$ |
 | Exact APMC | $O(n)$ trivial | $\Omega(1)$ |
 | Exact SSSP | $\tilde O(n^{1/6})$ [[CDKL '19]](https://arxiv.org/abs/1903.05956) | $\Omega(1)$ |
-| $(1+\varepsilon)$-SSSP | $O(\log^2 n/\varepsilon)$ [[CDKL '19]](https://arxiv.org/abs/1903.05956) | $\Omega(1)$ |
-| Exact APSP | $\tilde O(n^\rho)$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\Omega(1)$ |
-| Exact APSP (directed) | $\tilde O(n^{1/3})$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\Omega(1)$ |
-| $(1+\varepsilon)$-APSP (directed) | $\tilde O(n^\rho)$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\Omega(1)$ |
-| $O(1)$-approximate APSP | $O(\log\log\log n)$ [[BCCDL '26]](https://arxiv.org/abs/2405.02695v2), [[CDMdV '26]](https://arxiv.org/abs/2606.03674) | $\Omega(1)$ |
-| Triangle listing | $O(1+m/n^{5/3})$ [[CLT '18]](https://arxiv.org/abs/1802.04789) | $\tilde\Omega(n^{1/3})$ [[PRS '21]](https://par.nsf.gov/servlets/purl/10297340) |
-| Triangle detection or counting | $O(n^\rho)$ [[CKKLPS '15]](https://arxiv.org/abs/1503.04963) | $\Omega(1)$ |
-| Exact girth | $\tilde O(n^\rho)$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS2) | $\Omega(1)$ |
+| $(1+\varepsilon)$-SSSP | $O(\epsilon^{-1}\log \log \log n)$ [[Chechik '26]](https://sigact-stoc.github.io/stoc2027/) | $\Omega(1)$ |
+| Exact APSP (unweighted directed/undirected) | $\tilde O(n^\rho)=\tilde O(n^{1/9})$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\tilde \Omega(n^\beta)=\Omega(1)$ |
+| Exact APSP (directed/undirected ) | $\tilde O(n^{\alpha})=\tilde O(n^{1/3})$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\tilde \Omega(n^\alpha)=\Omega(1)$ |
+| $(1+\varepsilon)$-APSP (directed) | $\tilde O(n^\rho)=\tilde O(n^{1/9})$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\tilde \Omega(n^\beta)=\Omega(1)$ |
+| $2+\epsilon$-approximate APSP | $O(\log\log\log n)$ [[BCCDL '26]](https://arxiv.org/abs/2405.02695v2), [[CDMdV '26]](https://arxiv.org/abs/2606.03674) [[Chechik '26]](https://sigact-stoc.github.io/stoc2027/) | $\Omega(1)$ |
+| Triangle listing | $O(m/n^{5/3})$ [[CLT '18]](https://arxiv.org/abs/1802.04789) | $\tilde\Omega(n^{1/3})$ when $m=\Theta(n^2)$ [[PRS '21]](https://par.nsf.gov/servlets/purl/10297340) |
+| Triangle detection or counting | $\tilde O(n^\rho)=\tilde O(n^{1/9})$ [[CKKLPS '15]](https://arxiv.org/abs/1503.04963) | $\Omega(1)$ |
+| Exact girth | $\tilde O(n^\rho)=\tilde O(n^{1/9})$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS2) | $\Omega(1)$ |
 | Exact minimum-cost flow | $\tilde O(\sqrt n)$ [[FdV '22]](https://arxiv.org/abs/2205.12059) | $\Omega(1)$ |
 {: .bordered-table}
 
 </div>
 
-**Note:** The min cut bound comes from simulating minor-aggregation. A recent STOC submission gives $(2+\epsilon)$ APSP in $O(\log\log \log n)$ rounds.
+**Note:** The min cut bound comes from simulating minor-aggregation. 
 
 **Polynomial Gaps:** exact SSSP, exact APSP, exact min-cost flow
 
@@ -284,7 +288,7 @@ $\rho\leq 1-2/\omega+\delta$ for any constant $\delta>0$ and matrix-multiplicati
 
 <!-- **Compact APSP output:** Each vertex stores a label, and the two endpoint labels suffice to decode their distance (or its approximation) locally. The exact constructions above use $\tilde O(D)$ bits per label [[LP '19]](https://arxiv.org/html/1912.11491#S5). The approximate oracle follows from the root distances in the $\tilde O(\varepsilon^{-1})$-bit routing labels of [[DGGHW '23, §6.3]](https://arxiv.org/html/2305.02854#S6.SS3): minimize the sum of the two root distances over trees common to the endpoint labels. These are label-construction bounds; explicitly distributing all labels or all distances to every vertex requires additional communication. The $O(n)$ fallback gathers and broadcasts the planar topology, after which labels can be computed locally. -->
 
-**Planar replacement paths:** The weighted upper bound follows by applying the $O(T_{\mathrm{SSSP}}+h_{st})$ reduction of [[MR '24]](https://arxiv.org/abs/2205.14797) to the $\tilde O(D^2)$ planar SSSP algorithm of [[LP '19]](https://arxiv.org/abs/1912.11491), with $O(n)$ topology gathering as a fallback. The separator row concerns a balanced separator of size $O(D)$ obtained from a BFS tree.
+$h_{st}$ is the length of the input path.
 
 
 

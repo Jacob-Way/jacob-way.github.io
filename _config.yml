@@ -36,6 +36,11 @@ defaults:
       path: ""
     values:
       layout: default
+  - scope:
+      path: ""
+      type: presentations
+    values:
+      published: true
 include:
   - _pages
 exclude:

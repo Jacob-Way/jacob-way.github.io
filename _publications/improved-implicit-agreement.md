@@ -1,6 +1,7 @@
 ---
 title: "Improved Algorithms for Implicit Agreement"
 collection: publications
+published: false
 authors: 
     - jacob-way # Add author keys from _data/authors.yml, in paper order.
 category: manuscripts

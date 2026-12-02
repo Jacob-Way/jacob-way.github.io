@@ -1,12 +1,14 @@
 ---
-title: "Universally Optimal and Message-Optimal Algorithms for Known Topologies"
+title: "Universally Round and Message Optimal Algorithms for Known Topologies"
 category: results
-published: false
+published: true
 status: in-progress
 date: 2026-01-28
 ---
 
-This article answers an open question raised by Haeupler, Wajc, and Zuzic [[HWZ '21]](https://arxiv.org/abs/2104.03932), namely: can the partwise aggregation problem be solved using a near-universally optimal number of rounds and a near-optimal number of messages simultaneously in the supported-CONGEST model? It also gives a simple, self-contained explanation of the near-universally optimal partwise-aggregation algorithm in that paper.
+This article discusses an open question raised by Haeupler, Wajc, and Zuzic [[HWZ '21]](https://arxiv.org/abs/2104.03932), namely: can the partwise aggregation problem be solved using a near-universally optimal number of rounds and a near-optimal number of messages simultaneously in the supported-CONGEST model? It also gives a simple, self-contained explanation of the near-universally optimal partwise-aggregation algorithm in that paper.
+
+We first give an $\tilde O(Q)$-round, $\tilde O(m)$ message algorithm solving partwise aggregation. We then reduce this message complexity to $\tilde O(n)$ for the MST problem.
 
 ## Model and Preliminaries
 
@@ -110,5 +112,8 @@ Also, every step of the algorithm except for constructing the pairwise shortcuts
 
 This completes the proof that partwise aggregation can be solved using $\tilde O(Q)$ rounds and $\tilde O(m)$ messages simultaneously.
 
+## Universally and Message-Optimal MST
+First note that, assuming each fragment root knows the 
+
 ## Open Questions
-- Under supported-CONGEST $KT_1$, it seems like MST is solvable in $\tilde O(Q)$ rounds and $\tilde O(n)$ messages via the method of [[KKT '15]](https://arxiv.org/abs/1502.03320). Can a similar method reduce messages with only partial topology knowledge?
+- There are some barriers against simulating the Minor-Aggregation model with only $\tilde O(n)$ messages. However, it may be possible that a weaker form of the model does admit a message-efficient $KT_1$ simulator.

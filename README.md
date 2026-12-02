@@ -15,3 +15,23 @@ Personal academic website.
 | Build and deployment | `_config.yml` configures Jekyll, `Gemfile` declares Ruby dependencies, and `.github/workflows/jekyll.yml` builds and deploys to GitHub Pages. |
 
 Content is rendered during the Jekyll build. MathJax displays equations in the browser; no Node or JavaScript build step is required.
+
+Presentations in `_presentations/` use `published: true` to appear on the site and
+`published: false` to hide both their listings and individual pages. The default
+is `true` when omitted. Use YAML booleans without quotes and include a space after
+the colon:
+
+```yaml
+---
+title: "Example presentation"
+type: "Talk"
+published: true
+venue: "University of Houston"
+date: 2026-12-01
+location: "Houston, TX, USA"
+---
+```
+
+The site also excludes future-dated entries (`future: false` in `_config.yml`),
+even when `published: true`. Use a normal production build to check visibility;
+Jekyll's `--unpublished` option is intended for previewing hidden content.

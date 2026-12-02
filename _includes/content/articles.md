@@ -13,7 +13,7 @@
 
 <!-- section -->
 
-## Minor Results and Open Questions
+## Results and Open Questions
 
 {% include articles-list.html category='results' %}
 
