@@ -1,5 +1,5 @@
 ---
-title: "Distributed Algorithm Reference Guide"
+title: "Distributed Algorithm Reference"
 category: tutorials
 wide: true
 date: 2026-11-11
@@ -8,24 +8,20 @@ date: 2026-11-11
 This article compares upper and lower bounds for various distributed graph problems. $n$ is node count, $m$ is edge count, $D$ is diameter, $\Delta$ is maximum degree. The listed problems concern weighted undirected graphs (with integer edge-weights bounded by a polynomial in $n$) unless otherwise specified.
 
 To summarize, there are only a few remaining polynomial gaps in complexity for the listed global problems (in dense graphs of low diameter):
-- CONGEST DFS tree construction
-- CONGEST exact girth (unweighted)
-- CONGEST exact SSSP
-- CONGEST exact replacement paths
-- CONGEST exact max flow (and min-cost flow)
-- CONGEST exact weighted all-pairs min-cut
-- Clique exact SSSP
-- Clique exact APSP
-- Clique exact max flow (and min-cost flow)
-- Planar exact routing tables
+- **CONGEST:** DFS, exact girth (unweighted), exact SSSP, exact replacement paths, exact max flow (and min-cost flow), exact weighted all-pairs min-cut
+- **Congested Clique:** Clique exact SSSP, Clique exact APSP, Clique exact max flow (and min-cost flow)
+- **CONGEST Planar Graphs:** exact routing tables
+- **Deterministic CONGEST:** APSP, Exact SSSP, Exact Min-Cut
 
 **Table of contents**
 
-- [Round complexity: upper and lower bounds](#round-complexity-upper-and-lower-bounds)
-- [Congested clique](#congested-clique)
-- [Planar graphs in CONGEST](#planar-graphs-in-congest)
+- [CONGEST Round Complexity](#congest-round-complexity)
+- [Congested Clique Round Complexity](#congested-clique-round-complexity)
+- [CONGEST Planar Graphs](#congest-planar-graphs)
+- [Randomized vs. Deterministic Complexity](#randomized-vs-deterministic-complexity)
+- [Message Complexity]
 
-## Round complexity: upper and lower bounds
+## CONGEST Round Complexity
 
 <div class="reference-table" role="region" aria-label="General CONGEST round bounds" tabindex="0" markdown="1">
 
@@ -33,12 +29,12 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 <thead>
 <tr>
 <th scope="col" markdown="span">Problem</th>
-<th scope="col" markdown="span">Upper bound (rounds)</th>
-<th scope="col" markdown="span">Lower bound (rounds)</th>
+<th scope="col" markdown="span">Upper bound </th>
+<th scope="col" markdown="span">Lower bound </th>
 </tr>
 </thead>
 <tbody>
-<tr><th class="table-section" colspan="3" markdown="span">Local problems — randomized CONGEST</th></tr>
+<tr><th class="table-section" colspan="3" markdown="span">Local problems</th></tr>
 <tr>
 <td markdown="span">MIS</td>
 <td markdown="span">$O(\log\Delta+\log^3\log n)$ [[Gha '16]](https://arxiv.org/abs/1506.05093), [[GK '21]](https://arxiv.org/abs/2011.04511)</td>
@@ -219,7 +215,7 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 
 **Polynomial Gaps:** DFS, exact girth, exact SSSP, weighted undirected replacement paths, exact max flow, exact APMC.
 
-## Congested clique
+## Congested Clique Round Complexity
 
 The communication graph is complete, although the input graph may be arbitrary. 
 - $\rho$ is the exponent of matrix multiplication in the congested clique. $\rho\leq \frac{1}{9}$ due to the recent result [[OpenAI '26]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) of $\omega=9/4$ and the relation $\rho\leq 1-2/\omega$. 
@@ -231,7 +227,7 @@ See [[KJ '18] page 12](https://jukkasuomela.fi/doc/clique-complexity.pdf#page=12
 
 <div class="reference-table" role="region" aria-label="Congested clique round bounds" tabindex="0" markdown="1">
 
-| Problem and input | Upper bound in rounds | Lower bound in rounds |
+| Problem and input | Upper bound  | Lower bound  |
 | --- | --- | --- |
 | MST | $O(1)$ [[Nowicki '21]](https://arxiv.org/abs/1912.04239) | $\Omega(1)$ |
 | Min Cut | $\operatorname{polylog}(n)$ [[GZ '22]](https://arxiv.org/abs/2205.14967) | $\Omega(1)$ |
@@ -254,16 +250,16 @@ See [[KJ '18] page 12](https://jukkasuomela.fi/doc/clique-complexity.pdf#page=12
 
 **Polynomial Gaps:** exact SSSP, exact APSP, exact min-cost flow
 
-## Planar graphs in CONGEST
+## CONGEST Planar Graphs
 
 **Note:** Many of the following results make use of the $\tilde O(D)$ round planar embedding algorithm of Ghaffari and Haeupler [[GH '16]](https://groups.csail.mit.edu/tds/papers/Ghaffari/podc16-planar1.pdf)
 <div class="reference-table" role="region" aria-label="Planar CONGEST round bounds" tabindex="0" markdown="1">
 
-| Problem | Upper bound in rounds | Lower bound in rounds |
+| Problem | Upper bound  | Lower bound  |
 | --- | --- | --- |
 | BFS | $O(D)$ | $\Omega(D)$ |
 | Planar embedding | $\tilde O(D)$ [[GH '16]](https://groups.csail.mit.edu/tds/papers/Ghaffari/podc16-planar1.pdf) | $\Omega(D)$ [[GH '16]](https://groups.csail.mit.edu/tds/papers/Ghaffari/podc16-planar1.pdf) |
-| Balanced separator of size $O(D)$ | $\tilde O(D)$, deterministic [[JMR '25]](https://arxiv.org/abs/2504.21620v2), [[ADW '26]](https://arxiv.org/abs/2602.22916) | $\Omega(D)$ |
+| Balanced separator of size $O(D)$ | $\tilde O(D)$ [[JMR '25]](https://arxiv.org/abs/2504.21620v2), [[ADW '26]](https://arxiv.org/abs/2602.22916) | $\Omega(D)$ |
 | MST| $\tilde O(D)$ [[HHW '18]](https://arxiv.org/abs/1801.05127) | $\Omega(D)$ |
 | DFS| $\tilde O(D)$ [[JMR '25]](https://arxiv.org/abs/2504.21620v2) | $\Omega(D)$ |
 | Minimum Cut | $\tilde O(D)$ [[GZ '22]](https://arxiv.org/abs/2205.14967) | $\Omega(D)$ |
@@ -286,9 +282,72 @@ See [[KJ '18] page 12](https://jukkasuomela.fi/doc/clique-complexity.pdf#page=12
 
 </div>
 
-<!-- **Compact APSP output:** Each vertex stores a label, and the two endpoint labels suffice to decode their distance (or its approximation) locally. The exact constructions above use $\tilde O(D)$ bits per label [[LP '19]](https://arxiv.org/html/1912.11491#S5). The approximate oracle follows from the root distances in the $\tilde O(\varepsilon^{-1})$-bit routing labels of [[DGGHW '23, §6.3]](https://arxiv.org/html/2305.02854#S6.SS3): minimize the sum of the two root distances over trees common to the endpoint labels. These are label-construction bounds; explicitly distributing all labels or all distances to every vertex requires additional communication. The $O(n)$ fallback gathers and broadcasts the planar topology, after which labels can be computed locally. -->
-
 $h_{st}$ is the length of the input path.
+
+<!-- ## CONGEST vs. LOCAL Complexity
+
+Both models communicate along the input graph. CONGEST allows $O(\log n)$ bits per edge per direction per round, while LOCAL allows arbitrarily large messages. In LOCAL, every node can learn the full weighted topology in $O(D)$ rounds and compute its part of a global solution locally. The table gives worst-case round bounds and treats $\varepsilon>0$ as fixed.
+
+<div class="reference-table" role="region" aria-label="CONGEST and LOCAL round bounds" tabindex="0" markdown="1">
+
+| Problem | CONGEST upper bound | CONGEST lower bound | LOCAL round bounds |
+| --- | --- | --- | --- |
+| MIS (worst case over $\Delta$) | $O(\log n)$ [[Luby '86]](https://doi.org/10.1137/0215074) | $\Omega(\log n/\log\log n)$ [[KS '26]](https://arxiv.org/abs/2610.18215) | Same bounds |
+| Maximal matching | $O(\min\{\Delta+\log^*n,\log\Delta+\log^3\log n\})$ [[BEPS '16]](https://arxiv.org/abs/1202.1983), [[Fis '17]](https://arxiv.org/abs/1703.00900), [[BEG '18]](https://arxiv.org/abs/1712.00285) | $\Omega(\min\{\log\Delta,\sqrt{\log n}\})$ [[KS '25]](https://arxiv.org/abs/2505.15654) | Same bounds |
+| $(\Delta+1)$ vertex coloring | $O(\min\{\sqrt{\Delta}+\log^*n,\log^3\log n\})$ [[FK '26]](https://arxiv.org/abs/2610.16575), [[HNT '21]](https://arxiv.org/abs/2105.04700)<br>$O(\log^*n)$ if $\Delta\ge\log^{2+\delta}n$ for fixed $\delta>0$ [[HNT '21]](https://arxiv.org/abs/2105.04700) | $\Omega(\log^*n)$ [[Naor '91]](https://doi.org/10.1137/0404036) | Same bounds |
+| Triangle listing | $\tilde O(n^{1/3})$ [[CS '19]](https://arxiv.org/abs/1904.08037) | $\tilde\Omega(n^{1/3})$ [[ILG '17]](https://arxiv.org/abs/1705.09061) | $\Theta(1)$ |
+| BFS | $O(D)$ | $\Omega(D)$ | $\Theta(D)$ |
+| DFS tree | $\tilde O(n^{3/4}+\sqrt{Dn})$ [[GP '17, App. D]](https://groups.csail.mit.edu/tds/papers/Parter/disc17-mohsen.pdf#page=25) | $\Omega(D)$ | $\Theta(D)$ |
+| MST | $\tilde O(D+\sqrt n)$ [[KP '98]](https://courses.csail.mit.edu/6.852/15/papers/KuttenPeleg.pdf) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) | $\Theta(D)$ |
+| Exact SSSP | $\tilde O(D+\sqrt n+n^{2/5+o(1)}D^{2/5})$ [[CF '23]](https://nairenc.github.io/nairenc_files/parallelexactsspsqrt.pdf) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) | $\Theta(D)$ |
+| $(1+\varepsilon)$-SSSP | $\tilde O(D+\sqrt n)$ [[RGHZL '22]](https://arxiv.org/abs/2204.05874) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) | $\Theta(D)$ |
+| Exact minimum cut | $\tilde O(D+\sqrt n)$ [[DEMN '21]](https://arxiv.org/abs/2004.09129) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) | $\Theta(D)$ |
+| Exact maximum flow | $n^{1/2+o(1)}(D+\sqrt n)$ [[de Vos '23]](https://arxiv.org/abs/2304.01600) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) | $\Theta(D)$ |
+| Unweighted APSP | $O(D+n/\log n)$ [[HFQALSJ '16]](https://qiangshenghua.github.io/papers/spaa16.pdf) | $\Omega(D+n/\log n)$ [[HW '12]](https://tik-db.ee.ethz.ch/file/3addb87bcaf363395932dcb5773771e6/) | $\Theta(D)$ |
+| Unweighted diameter | $O(D+n/\log n)$ [[HFQALSJ '16]](https://qiangshenghua.github.io/papers/spaa16.pdf) | $\Omega(D+n/\log n)$ [[FHW '12]](https://doi.org/10.1137/1.9781611973099.91) | $\Theta(D)$ |
+| Weighted APSP | $\tilde O(n)$ [[BN '19]](https://arxiv.org/abs/1811.03337) | $\Omega(n)$ [[CKP '17]](https://arxiv.org/abs/1705.05646) | $\Theta(D)$ |
+| Exact min vertex cover, max independent set, min vertex coloring | $O(m)$  | $\tilde\Omega(n^2)$ [[CKP '17]](https://arxiv.org/abs/1705.05646) | $\Theta(D)$ |
+{: .bordered-table}
+
+</div>
+
+For triangle listing in LOCAL, one round of neighbor-list exchanges suffices. Global problems can require $\Omega(D)$ rounds because a node's output can depend on information that starts $\Omega(D)$ hops away. -->
+
+## Randomized vs. Deterministic Complexity
+
+
+<div class="reference-table" role="region" aria-label="Randomized and deterministic CONGEST round bounds" tabindex="0" markdown="1">
+
+| Problem | Randomized upper bound | Deterministic upper bound | Lower bound|
+| --- | --- | --- | --- |
+| MIS | $O(\log n)$ [[Luby '86]](https://doi.org/10.1137/0215074) | $O(\log^2\Delta\cdot\log\log\Delta\cdot\log n)$ [[FGGKR '23]](https://arxiv.org/abs/2209.11651) | $\Omega(\log n/\log\log n)$ [[KS '26]](https://arxiv.org/abs/2610.18215) |
+| Maximal matching | $O(\min\{\Delta+\log^*n,\log\Delta+\log^3\log n\})$ [[BEPS '16]](https://arxiv.org/abs/1202.1983), [[Fis '17]](https://arxiv.org/abs/1703.00900), [[BEG '18]](https://arxiv.org/abs/1712.00285) | $O(\min\{\Delta+\log^*n,\log^2\Delta\cdot\log n\})$ [[BEG '18]](https://arxiv.org/abs/1712.00285), [[Fis '17]](https://arxiv.org/abs/1703.00900) | $\Omega(\min\{\log\Delta,\sqrt{\log n}\})$ [[KS '25]](https://arxiv.org/abs/2505.15654) |
+| $(\Delta+1)$ vertex coloring | $O(\min\{\sqrt{\Delta}+\log^*n,\log^3\log n\})$ [[FK '26]](https://arxiv.org/abs/2610.16575), [[HNT '21]](https://arxiv.org/abs/2105.04700)<br>$O(\log^*n)$ if $\Delta\ge\log^{2+\delta}n$ for fixed $\delta>0$ [[HNT '21]](https://arxiv.org/abs/2105.04700) | $O(\min\{\sqrt{\Delta}+\log^*n,\log^2\Delta\cdot\log n\})$ [[FK '26]](https://arxiv.org/abs/2610.16575), [[GK '21]](https://arxiv.org/abs/2011.04511) | $\Omega(\log^*n)$ [[Naor '91]](https://doi.org/10.1137/0404036) |
+| Triangle listing | $\tilde O(n^{1/3})$ [[CS '19]](https://arxiv.org/abs/1904.08037) | $n^{1/3+o(1)}$ [[CLV '22]](https://arxiv.org/abs/2205.09245) | $\tilde\Omega(n^{1/3})$ [[ILG '17]](https://arxiv.org/abs/1705.09061) |
+| BFS | $O(D)$ | $O(D)$ | $\Omega(D)$ |
+| DFS tree | $\tilde O(n^{3/4}+\sqrt{Dn})$ [[GP '17, App. D]](https://groups.csail.mit.edu/tds/papers/Parter/disc17-mohsen.pdf#page=25) | $\tilde O(n^{3/4}+\sqrt{Dn})$ [[GP '17, App. D]](https://groups.csail.mit.edu/tds/papers/Parter/disc17-mohsen.pdf#page=25) | $\Omega(D)$ |
+| MST | $\tilde O(D+\sqrt n)$ [[KP '98]](https://courses.csail.mit.edu/6.852/15/papers/KuttenPeleg.pdf) | $\tilde O(D+\sqrt n)$ [[KP '98]](https://courses.csail.mit.edu/6.852/15/papers/KuttenPeleg.pdf) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) |
+| Exact SSSP | $\tilde O(D+\sqrt n+n^{2/5+o(1)}D^{2/5})$ [[CF '23]](https://nairenc.github.io/nairenc_files/parallelexactsspsqrt.pdf) | $O(n)$  | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) |
+| $(1+\varepsilon)$-SSSP | $\tilde O(D+\sqrt n)$ [[BKKL '16b]](https://arxiv.org/abs/1607.05127) | $\tilde O(D+\sqrt n)$ [[RGHZL '22]](https://arxiv.org/abs/2204.05874) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) |
+| $(1+\varepsilon)$-transshipment | $\tilde O(D+\sqrt n)$ [[GKZ '25]](https://arxiv.org/abs/2511.06581) | $\tilde O(D+\sqrt n)$ [[GKZ '25]](https://arxiv.org/abs/2511.06581) | $\tilde\Omega(D+\sqrt n)$ [[BKKL '16b]](https://arxiv.org/abs/1607.05127) |
+| Exact minimum cut | $\tilde O(D+\sqrt n)$ [[DEMN '21]](https://arxiv.org/abs/2004.09129) | $\tilde O(\min\{m,\lambda(D+\sqrt n)\})$ via greedy tree packing [[GZ '22, §3.4]](https://arxiv.org/pdf/2205.14967#page=15) | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) |
+| Exact maximum flow and min-cost max flow | $n^{1/2+o(1)}(D+\sqrt n)$ [[de Vos '23]](https://arxiv.org/abs/2304.01600) | $O(m)$  | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) |
+| $(1+\varepsilon)$-maximum flow | $(D+\sqrt n)n^{o(1)}$ [[GKKLP '15]](https://arxiv.org/abs/1508.04747) | $O(m)$  | $\tilde\Omega(D+\sqrt n)$ [[DHKKNPPW '11]](https://arxiv.org/abs/1011.3049) |
+| Unweighted APSP and diameter | $O(D+n/\log n)$ [[HFQALSJ '16]](https://qiangshenghua.github.io/papers/spaa16.pdf) | $O(D+n/\log n)$ [[HFQALSJ '16]](https://qiangshenghua.github.io/papers/spaa16.pdf) | $\Omega(D+n/\log n)$ [[HW '12]](https://tik-db.ee.ethz.ch/file/3addb87bcaf363395932dcb5773771e6/), [[FHW '12]](https://doi.org/10.1137/1.9781611973099.91) |
+| Weighted APSP | $\tilde O(n)$ [[BN '19]](https://arxiv.org/abs/1811.03337) | $\tilde O(n^{4/3})$ [[AR '20]](https://arxiv.org/abs/2005.09588) | $\Omega(n)$ [[CKP '17]](https://arxiv.org/abs/1705.05646) |
+| Exact min vertex cover, max independent set, min vertex coloring | $O(m)$  | $O(m)$  | $\tilde\Omega(n^2)$ [[CKP '17]](https://arxiv.org/abs/1705.05646) |
+{: .bordered-table}
+
+</div>
+
+Maximal matching has the stronger deterministic lower bound $\Omega(\min\{\Delta,\log n/\log\log n\})$, so at $\Delta=\Theta(\log n)$ randomization reduces the round complexity from at least $\Omega(\log n/\log\log n)$ to at most $O(\log^3\log n)$. [[BBHORS '19]](https://arxiv.org/abs/1901.02441) $\lambda$ is the minimum cut value.
+
+## Message Complexity
+
+
+
+
+
 
 
 

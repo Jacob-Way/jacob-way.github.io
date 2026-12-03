@@ -21,7 +21,8 @@ We will construct a planar graph with $n$ nodes and diameter $\sqrt{n}$ for whic
 
 ## Open Questions:
 - By extending the crossing edges to form paths of length $k$, we can show that that $\tilde \Omega(D^3)$ is a message complexity lower-bound for solving this problem in polynomial time whenever $D=O(\sqrt{n})$. This is $\omega(n)$ whenever $D=\omega(n^{1/3})$. Is this tight? What is the message complexity of this problem? In general graphs, one can prove a message lower bound of $\tilde \Omega(\min\{Dm,n^2\})$, and a round-message tradeoff (by combining the strategies from [[DPPPR '23]](https://arxiv.org/abs/2311.14811) and [[ACK '16]](https://arxiv.org/abs/1605.05109)).
-- Together with the other recent results for planar graphs ([[LTY '26]](https://arxiv.org/abs/2606.31192v2), [[ADW '26]](https://arxiv.org/abs/2608.09500) , and [[Senge '26]](https://arxiv.org/abs/2611.02256)), this seems to complete the complexity landscape for planar graphs - every problem has complexity $\hat \Theta(D)$ except for diameter computation, which has complexity $\tilde \Theta(D^2)$. Are there other complexity classes for planar graphs?
+- Due to the other recent results for planar graphs ([[LTY '26]](https://arxiv.org/abs/2606.31192v2), [[ADW '26]](https://arxiv.org/abs/2608.09500) , and [[Senge '26]](https://arxiv.org/abs/2611.02256)), diameter computation seems to be the only problem with a complexity other than $\tilde O(D)$ in planar graphs. Are there other complexity classes for common global problems?
+
 
 ## AI Use
 Both the upper and lower bound discussed in this article were discovered by [ChatGPT-6 Astra](https://chatgpt.com/share/6af9bf8a-b488-83ea-b1bb-859944c6c6b5). The write-up is my own interpretation.
