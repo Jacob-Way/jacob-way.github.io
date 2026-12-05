@@ -11,5 +11,6 @@ category: in-submission
 permalink: /publication/singularly-optimal-apsp
 excerpt: 'This work introduces a distributed APSP algorithm for the CONGEST model which is both round- and message-optimal.'
 date: 2026-11-06
-paperurl: '/files/singularly-optimal-apsp.pdf'
+paperurl: /files/singularly-optimal-apsp.pdf
+slidesurl: /files/nso-stoc-slides.pdf
 ---

@@ -13,4 +13,5 @@ excerpt: 'This work introduces distributed APSP algorithms which improve on know
 date: 2027-06-05
 venue: 'SPAA 2027'
 paperurl: '/files/tso-fixed.pdf'
+posterurl: /files/cs-urd-poster.pdf
 ---
