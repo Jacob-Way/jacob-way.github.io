@@ -7,9 +7,10 @@ authors:
   - gopal-pandurangan
   - peter-robinson
   - jacob-way
-category: in-submission
+category: accepted
 permalink: /publication/towards-singularly-optimal-apsp
 excerpt: 'This work introduces distributed APSP algorithms which improve on known round-message tradeoffs.'
-date: 2026-09-26
+date: 2027-06-05
+venue: 'SPAA 2027'
 paperurl: '/files/tso-fixed.pdf'
 ---

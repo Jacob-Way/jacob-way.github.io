@@ -7,12 +7,13 @@
 {% if page.doi %}<span class="light"> &#183; doi: <a href="https://doi.org/{{ page.doi | escape }}">{{ page.doi | escape }}</a></span>{% endif %}
 </p>
 </header>
-{% if page.paperurl or page.publisherurl or page.arxivurl or page.slidesurl or page.bibtexurl or page.video_url %}
+{% if page.paperurl or page.publisherurl or page.arxivurl or page.slidesurl or page.posterurl or page.bibtexurl or page.video_url %}
 <nav class="publication-buttons" aria-label="Paper versions and resources">
 {% if page.paperurl %}<a href="{% include link-url.html url=page.paperurl %}">authors’ version</a>{% endif %}
 {% if page.publisherurl %}<a href="{% include link-url.html url=page.publisherurl %}">publisher’s version</a>{% endif %}
 {% if page.arxivurl %}<a href="{% include link-url.html url=page.arxivurl %}">arXiv.org</a>{% endif %}
 {% if page.slidesurl %}<a href="{% include link-url.html url=page.slidesurl %}">slides</a>{% endif %}
+{% if page.posterurl %}<a href="{% include link-url.html url=page.posterurl %}">poster</a>{% endif %}
 {% if page.bibtexurl %}<a href="{% include link-url.html url=page.bibtexurl %}">BibTeX</a>{% endif %}
 {% if page.video_url %}<a href="{% include link-url.html url=page.video_url %}">video</a>{% endif %}
 </nav>

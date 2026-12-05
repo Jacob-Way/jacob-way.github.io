@@ -15,7 +15,11 @@
 <h2 id="year{{ year.name }}">{{ year.name }}</h2>
 <ul class="publication-list">
 {% for post in year.items %}
-<li>{% if post.authors and post.authors.size > 0 %}{% include authors.html authors=post.authors format='citation' link=false %}: {% endif %}<a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span class="light">{% if post.category == 'in-submission' %} &#183; In submission{% elsif post.venue %} &#183; {{ post.venue | escape }}{% elsif post.status %} &#183; {{ post.status | escape }}{% elsif post.category == 'manuscripts' %} &#183; Unpublished manuscript{% endif %}{% if post.date %} &#183; <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>{% endif %}</span>{% if post.paperurl %} &#183; <a href="{% include link-url.html url=post.paperurl %}">Download Paper</a>{% endif %}</li>
+<li>{% if post.authors and post.authors.size > 0 %}{% include authors.html authors=post.authors format='citation' link=false %}: {% endif %}<a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span class="light">{% if post.category == 'in-submission' %} &#183; In submission{% elsif post.venue %} &#183; {{ post.venue | escape }}{% elsif post.status %} &#183; {{ post.status | escape }}{% elsif post.category == 'manuscripts' %} &#183; Unpublished manuscript{% endif %}{% if post.date %} &#183; <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>{% endif %}</span>{% if post.paperurl %} &#183; <a href="{% include link-url.html url=post.paperurl %}">Download Paper</a>{% endif %}
+{% if post.slidesurl %}<span class="resource-link"> &#183; <a href="{% include link-url.html url=post.slidesurl %}">Slides</a></span>{% endif %}
+{% if post.posterurl %}<span class="resource-link"> &#183; <a href="{% include link-url.html url=post.posterurl %}">Poster</a></span>{% endif %}
+{% if post.video_url %}<span class="resource-link"> &#183; <a href="{% include link-url.html url=post.video_url %}">Video</a></span>{% endif %}
+</li>
 {% endfor %}
 </ul>
 </section>

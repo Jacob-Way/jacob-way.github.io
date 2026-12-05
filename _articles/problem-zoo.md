@@ -1,5 +1,5 @@
 ---
-title: "Distributed Algorithm Reference"
+title: "Global Distributed Algorithm Guide"
 category: tutorials
 wide: true
 date: 2026-11-11
@@ -8,10 +8,10 @@ date: 2026-11-11
 This article compares upper and lower bounds for various distributed graph problems. $n$ is node count, $m$ is edge count, $D$ is diameter, $\Delta$ is maximum degree. The listed problems concern weighted undirected graphs (with integer edge-weights bounded by a polynomial in $n$) unless otherwise specified.
 
 To summarize, there are only a few remaining polynomial gaps in complexity for the listed global problems (in dense graphs of low diameter):
-- **CONGEST:** DFS, exact girth (unweighted), exact SSSP, exact replacement paths, exact max flow (and min-cost flow), exact weighted all-pairs min-cut
+- **CONGEST:** DFS, exact girth (unweighted), exact SSSP, exact replacement paths, exact max flow (and min-cost flow), exact weighted all-pairs min-cut, triangle detection
 - **Congested Clique:** Clique exact SSSP, Clique exact APSP, Clique exact max flow (and min-cost flow)
 - **CONGEST Planar Graphs:** exact routing tables
-- **Deterministic CONGEST:** APSP, Exact SSSP, Exact Min-Cut
+- **Deterministic vs. Randomized CONGEST:** APSP, Exact SSSP, Exact Min-Cut
 
 **Table of contents**
 
@@ -75,6 +75,11 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 <td markdown="span">$\tilde O(n^{1/3})$ [[CS '19]](https://arxiv.org/abs/1904.08037)</td>
 <td markdown="span">$\tilde\Omega(n^{1/3})$ [[ILG '17]](https://arxiv.org/abs/1705.09061), [[PRS '18]](https://arxiv.org/abs/1602.08481)</td>
 </tr>
+<tr>
+<td markdown="span">Triangle detection</td>
+<td markdown="span">$\tilde O(n^{1/3})$ [[CS '19]](https://arxiv.org/abs/1904.08037)</td>
+<td markdown="span">$\Omega(\log \log n)$ [[AS '25]](https://arxiv.org/pdf/2504.01802)</td>
+</tr>
 <tr><th class="table-section" colspan="3" markdown="span">Global problems with medium congestion ($\tilde\Omega(D)\cap\tilde o(n)$ rounds)</th></tr>
 <tr>
 <td markdown="span">BFS</td>
@@ -94,8 +99,8 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 <tr>
 
 <td markdown="span">DFS tree</td>
-<td markdown="span">$\tilde O(n^{3/4}+\sqrt{Dn})$ [[GP '17]](https://groups.csail.mit.edu/tds/papers/Parter/disc17-mohsen.pdf)<!--<br>$\tilde O(n^{2/3}+\sqrt{Dn})$ [unpublished]--></td>
-<td markdown="span">$\Omega(D)$<!--$\tilde \Omega(D+\sqrt{n})$ [unpublished]--></td>
+<td markdown="span">$\tilde O(n^{3/4}+\sqrt{Dn})$ [[GP '17]](https://groups.csail.mit.edu/tds/papers/Parter/disc17-mohsen.pdf)<br>$\tilde O(n^{2/3}+\sqrt{Dn})$ [unpublished]</td>
+<td markdown="span">$\Omega(D)$ <br>$\tilde \Omega(D+\sqrt{n})$ [unpublished]</td>
 </tr>
 <tr>
 <td markdown="span">SSSP</td>
@@ -142,17 +147,17 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 <td markdown="span">$O((D+\sqrt{n})n^{o(1)}\log(\varepsilon^{-1}))$ [[FGLPSY '22]](https://arxiv.org/abs/2012.15675)</td>
 <td markdown="span">$\tilde\Omega(D+\sqrt{n})$ [[FGLPSY '22]](https://arxiv.org/abs/2012.15675)</td>
 </tr>
-<tr><th class="table-section" colspan="3" markdown="span">Global problems with either medium or high congestion</th></tr>
-<tr>
-<td markdown="span">Exact girth (unweighted)</td>
-<td markdown="span">$O(n)$ [[HW '12]](https://tik-db.ee.ethz.ch/file/3addb87bcaf363395932dcb5773771e6/), [[CLM '26]](https://arxiv.org/abs/2603.27601)</td>
-<td markdown="span">$\tilde\Omega(D+\sqrt n)$ [[MR '24]](https://arxiv.org/abs/2205.14797), [[CLM '26]](https://arxiv.org/abs/2603.27601)</td>
-</tr>
 <tr>
 <td markdown="span">Weighted replacement paths</td>
 <td markdown="span">$O(T_{\mathrm{SSSP}}+h_{st})$ [[MR '24]](https://arxiv.org/abs/2205.14797), [[CF '23]](https://nairenc.github.io/nairenc_files/parallelexactsspsqrt.pdf)</td>
 <td markdown="span">$\tilde\Omega(D+\sqrt n)$ [[MR '24]](https://arxiv.org/abs/2205.14797)</td>
 
+</tr>
+<tr><th class="table-section" colspan="3" markdown="span">Global problems with either medium or high congestion</th></tr>
+<tr>
+<td markdown="span">Exact girth (unweighted)</td>
+<td markdown="span">$O(n)$ [[HW '12]](https://tik-db.ee.ethz.ch/file/3addb87bcaf363395932dcb5773771e6/), [[CLM '26]](https://arxiv.org/abs/2603.27601)</td>
+<td markdown="span">$\tilde\Omega(D+\sqrt n)$ [[MR '24]](https://arxiv.org/abs/2205.14797), [[CLM '26]](https://arxiv.org/abs/2603.27601)</td>
 </tr>
 <tr><th class="table-section" colspan="3" markdown="span">Global problems with high congestion ($\Omega(n)$ rounds)</th></tr>
 <tr>
@@ -182,14 +187,14 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 </tr>
 <tr>
 <td markdown="span">All-pairs minimum cut (APMC)</td>
-<td markdown="span">$\tilde O(n^{3/2+o(1)})$ [unpublished] <br> $\tilde O(n)$ unweighted [unverified]</td>
+<td markdown="span">$\tilde O(n^{5/4})$ [unpublished]</td>
 <td markdown="span">$\tilde \Omega(n)$ [unpublished]</td>
 </tr>
-<!-- <tr>
+<tr>
 <td markdown="span">Unweighted APMC</td>
 <td markdown="span">$\tilde O(n)$ [unpublished]</td>
 <td markdown="span">$\tilde \Omega(n)$ [unpublished]</td>
-</tr> -->
+</tr>
 <tr>
 <td markdown="span">$(1+\varepsilon)$-APMC</td>
 <td markdown="span">$\tilde O(n)$ [[KX '16]](https://arxiv.org/abs/1402.3851)</td>
@@ -220,7 +225,7 @@ To summarize, there are only a few remaining polynomial gaps in complexity for t
 The communication graph is complete, although the input graph may be arbitrary. 
 - $\rho$ is the exponent of matrix multiplication in the congested clique. $\rho\leq \frac{1}{9}$ due to the recent result [[OpenAI '26]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) of $\omega=9/4$ and the relation $\rho\leq 1-2/\omega$. 
     - [[CKKLPS '15]](https://arxiv.org/abs/1503.04963v1) proves that any congested-clique implementation of a "Strassen-like" matrix multiplication algorithm requires $\Omega(n^{1-2/\omega})=\Omega(n^{1/9})$ rounds. Any implementation of a classical matrix multiplication algorithm requires $\Omega(n^{1/3})$ rounds.
-- $\beta$ is the exponent of boolean matrix multiplication in the congested clique. So far, we only know that $0\leq \beta\leq \rho$.
+- $\beta$ is the exponent of boolean matrix multiplication in the congested clique. So far, we only know that $0\leq \beta\leq \rho\leq 1/9$.
 - $\alpha$ is the exponent of min-plus matrix multiplication. We know $0\leq \alpha\leq 1/3$.
 
 See [[KJ '18] page 12](https://jukkasuomela.fi/doc/clique-complexity.pdf#page=12) for more information.
@@ -230,9 +235,10 @@ See [[KJ '18] page 12](https://jukkasuomela.fi/doc/clique-complexity.pdf#page=12
 | Problem and input | Upper bound  | Lower bound  |
 | --- | --- | --- |
 | MST | $O(1)$ [[Nowicki '21]](https://arxiv.org/abs/1912.04239) | $\Omega(1)$ |
-| Min Cut | $\operatorname{polylog}(n)$ [[GZ '22]](https://arxiv.org/abs/2205.14967) | $\Omega(1)$ |
-| Exact APMC | $O(n)$ trivial | $\Omega(1)$ |
-| Exact SSSP | $\tilde O(n^{1/6})$ [[CDKL '19]](https://arxiv.org/abs/1903.05956) | $\Omega(1)$ |
+| Min Cut | $\operatorname{polylog}(n)$ [[GN '18]](https://dl.acm.org/doi/10.1145/3212734.3212750) <br> $O(\log \log \log n)$ [unpublished] | $\Omega(1)$ |
+| $1+o(1)$ Min Cut | $O(1)$ [[GN '18]](https://dl.acm.org/doi/10.1145/3212734.3212750) | $\Omega(1)$ |
+| Exact APMC | $O(\sqrt n)$ [unpublished]| $\Omega(1)$ |
+| Exact SSSP | $\tilde O(n^{1/6})$ [[CDKL '19]](https://arxiv.org/abs/1903.05956) <br> $\tilde O(n^{1/29})$ [unpublished] | $\Omega(1)$ |
 | $(1+\varepsilon)$-SSSP | $O(\epsilon^{-1}\log \log \log n)$ [[Chechik '26]](https://sigact-stoc.github.io/stoc2027/) | $\Omega(1)$ |
 | Exact APSP (unweighted directed/undirected) | $\tilde O(n^\rho)=\tilde O(n^{1/9})$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\tilde \Omega(n^\beta)=\Omega(1)$ |
 | Exact APSP (directed/undirected ) | $\tilde O(n^{\alpha})=\tilde O(n^{1/3})$ [[CKKLPS '15]](https://arxiv.org/html/1503.04963v1#S3.SS3) | $\tilde \Omega(n^\alpha)=\Omega(1)$ |
@@ -245,8 +251,6 @@ See [[KJ '18] page 12](https://jukkasuomela.fi/doc/clique-complexity.pdf#page=12
 {: .bordered-table}
 
 </div>
-
-**Note:** The min cut bound comes from simulating minor-aggregation. 
 
 **Polynomial Gaps:** exact SSSP, exact APSP, exact min-cost flow
 

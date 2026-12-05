@@ -16,6 +16,19 @@ Personal academic website.
 
 Content is rendered during the Jekyll build. MathJax displays equations in the browser; no Node or JavaScript build step is required.
 
+To link presentation materials to a publication, add any of these optional fields
+inside the front matter of its Markdown file in `_publications/`.
+
+```yaml
+slidesurl: /files/example-slides.pdf
+posterurl: /files/example-poster.pdf
+video_url: https://example.com/recording
+```
+
+The links appear on the publication page, in the Publications list, and on the
+combined home page. Use `/files/` paths for site downloads or full URLs for
+resources hosted elsewhere.
+
 Presentations in `_presentations/` use `published: true` to appear on the site and
 `published: false` to hide both their listings and individual pages. The default
 is `true` when omitted. Use YAML booleans without quotes and include a space after
