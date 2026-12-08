@@ -1,8 +1,31 @@
 {% assign articles = site.articles | where: 'category', include.category | where_exp: 'item', 'item.published != false' | sort: 'date' | reverse %}
 {% if articles.size > 0 %}
-<ul>
+<ul{% if include.show_details %} class="article-previews"{% endif %}>
 {% for article in articles %}
-<li><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></li>
+{% assign article_url = article.url | relative_url %}
+{% if include.show_details %}
+{% assign preview = site.data.article_previews[article.relative_path] | markdownify | strip %}
+{% assign article_status = '' %}
+{% case article.status %}
+  {% when 'soon' %}{% assign article_status = 'Coming soon' %}
+  {% when 'in-progress' %}{% assign article_status = 'In progress' %}
+  {% when 'done' %}{% assign article_status = 'Complete' %}
+{% endcase %}
+{% capture metadata %}<span class="light"> &#183; <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: '%b %-d, %Y' }}</time>{% if article_status != '' %} &#183; {{ article_status }}{% endif %}</span>{% endcapture %}
+{% endif %}
+<li>
+{% if include.show_details and preview != '' %}
+  <details>
+    <summary>{{ article.title | escape }}{{ metadata }}</summary>
+    <div class="article-preview-body">
+      {{ preview }}
+      <a href="{{ article_url }}">Read article</a>
+    </div>
+  </details>
+{% else %}
+  <a href="{{ article_url }}">{{ article.title | escape }}</a>{% if include.show_details %}{{ metadata }}{% endif %}
+{% endif %}
+</li>
 {% endfor %}
 </ul>
 {% endif %}

@@ -7,7 +7,7 @@ authors:
 # published: false
 category: manuscripts
 permalink: /publication/energy-min-cut
-excerpt: 'This work introduces a distributed minimum cut algorithm with $O(\log^7n)$ energy complexity.'
+#excerpt: 'This work introduces a distributed minimum cut algorithm with $O(\log^7n)$ energy complexity.'
 date: 2026-02-01
 posterurl: /files/energy-min-cut-poster.pdf
 # venue: 'Journal 1'

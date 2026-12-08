@@ -1,0 +1,6 @@
+{%- assign body_text = include.item.content | strip_html | strip -%}
+{%- if page.layout == 'home' and body_text == '' -%}
+  {{- include.item.title | escape -}}
+{%- else -%}
+  <a href="{{ include.item.url | relative_url }}">{{ include.item.title | escape }}</a>
+{%- endif -%}

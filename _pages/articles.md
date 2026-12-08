@@ -6,4 +6,4 @@ redirect_from:
 sections: true
 ---
 
-{% include content/articles.md %}
+{% include content/articles.md show_details=true %}

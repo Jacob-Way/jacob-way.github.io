@@ -26,6 +26,8 @@ collections:
   presentations:
     output: true
     permalink: /presentations/:path/
+  news:
+    output: false
   articles:
     output: true
     permalink: /articles/:path/

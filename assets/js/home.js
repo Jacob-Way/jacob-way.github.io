@@ -5,12 +5,10 @@
 
   const root = document.documentElement;
   const toggle = grid.querySelector('.compress-toggle');
-  const navigation = grid.querySelector('nav[aria-label="Main navigation"]');
   const mounts = [...grid.querySelectorAll('[data-source]')];
-  const destinations = new Map(mounts.map(mount => [
-    new URL(mount.dataset.source, location.href).pathname, mount.id
-  ]));
-  const originalLinks = new Map();
+  const cv = grid.querySelector('#home-cv');
+  const cvPath = new URL(cv.dataset.source, location.href).pathname;
+  const cvLinks = new Map();
   const isStylePreview = new URLSearchParams(location.search).get('style-preview') === '1';
 
   function prepareContent(mount) {
@@ -57,13 +55,8 @@
   function setCompressed(value, persist = true) {
     root.dataset.homeView = value ? 'compressed' : 'expanded';
     toggle?.setAttribute('aria-pressed', String(value));
-    for (const [link, href] of originalLinks) {
-      const url = new URL(href, location.href);
-      const destination = destinations.get(url.pathname);
-      const fragment = destination + '-' + url.hash.slice(1);
-      link.setAttribute('href', value
-        ? '#' + (url.hash && document.getElementById(fragment) ? fragment : destination)
-        : href);
+    for (const [link, {href, target}] of cvLinks) {
+      link.setAttribute('href', value ? '#' + target : href);
     }
     if (persist && !isStylePreview) {
       try { localStorage.setItem('homepage-compressed', String(value)); } catch (_) { /* Storage is optional. */ }
@@ -73,10 +66,13 @@
 
   mounts.forEach(prepareContent);
   for (const link of grid.querySelectorAll('a[href]')) {
-    if (navigation?.contains(link)) continue;
+    if (link.closest('nav[aria-label="Main navigation"]')) continue;
     const href = link.getAttribute('href');
     const url = new URL(href, location.href);
-    if (url.origin === location.origin && destinations.has(url.pathname)) originalLinks.set(link, href);
+    if (url.origin !== location.origin || url.pathname !== cvPath) continue;
+    const fragment = cv.id + '-' + url.hash.slice(1);
+    const target = url.hash && document.getElementById(fragment) ? fragment : cv.id;
+    cvLinks.set(link, {href, target});
   }
   setCompressed(root.dataset.homeView !== 'expanded', false);
   if (toggle) toggle.hidden = false;

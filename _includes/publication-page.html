@@ -3,7 +3,7 @@
 <h1>{% if page.paperurl %}<a href="{% include link-url.html url=page.paperurl %}">{{ page.title | escape }}</a>{% else %}{{ page.title | escape }}{% endif %}</h1>
 <p class="publication-forum">
 {% if page.category == 'in-submission' %}In submission &#183; {% elsif page.venue %}{% if page.venueurl %}<a href="{% include link-url.html url=page.venueurl %}">{{ page.venue | escape }}</a>{% else %}{{ page.venue | escape }}{% endif %} &#183; {% elsif page.status %}{{ page.status | escape }} &#183; {% elsif page.category == 'manuscripts' %}Unpublished manuscript &#183; {% endif %}
-{% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% endif %}{% if page.paperurl %} &#183; <a href="{% include link-url.html url=page.paperurl %}">Download Paper</a>{% endif %}
+{% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%b %-d, %Y' }}</time>{% endif %}{% if page.paperurl %} &#183; <a href="{% include link-url.html url=page.paperurl %}">Download Paper</a>{% endif %}
 {% if page.doi %}<span class="light"> &#183; doi: <a href="https://doi.org/{{ page.doi | escape }}">{{ page.doi | escape }}</a></span>{% endif %}
 </p>
 </header>

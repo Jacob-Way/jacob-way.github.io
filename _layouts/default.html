@@ -25,7 +25,11 @@
     <div class="site{% if page.wide %} site--wide{% endif %}">
       {% unless page.layout == 'home' or publication_style %}
         <header class="panel page-title">
-          <h1><span class="subtitle"><a href="{{ '/' | relative_url }}">{{ site.data.profile.name | default: site.title | escape }}</a>:</span> {{ page.title | escape }}</h1>
+          {% if page.collection == 'articles' %}
+            <h1><span class="subtitle"><a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">–</span> <a href="{{ '/articles/' | relative_url }}">Articles</a> <span aria-hidden="true">–</span></span> {{ page.title | escape }}</h1>
+          {% else %}
+            <h1><span class="subtitle"><a href="{{ '/' | relative_url }}">Home</a>:</span> {{ page.title | escape }}</h1>
+          {% endif %}
         </header>
       {% endunless %}
       <main id="main">
@@ -49,7 +53,7 @@
       </main>
       {% unless page.collection == 'publications' %}
       <footer class="site-footer">
-        <small>This page was last updated on {{ site.time | date: '%Y-%m-%d' }}</small>
+        <small>This page was last updated on {{ site.time | date: '%b %-d, %Y' }}</small>
       </footer>
       {% endunless %}
     </div>
